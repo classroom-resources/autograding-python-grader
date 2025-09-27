@@ -84,14 +84,21 @@ class TestOrder(NodeVisitor):
 
 
     @classmethod
-    def lineno(cls, test_id: Hierarchy, source: Path) -> int:
+    def get_testInfo(cls, test_id: Hierarchy, source: Path) -> TestInfo:
         """
-        Returns the line that the given test was defined on.
+        Returns the test's TestInfo (lineno, end_lineno, variants).
         """
         if test_id not in cls._cache:
             tree = parse(source.read_text(), source.name)
-            cls(Hierarchy(test_id.split("::")[0])).visit(tree)
-        return cls._cache[test_id].lineno
+            cls(Hierarchy(test_id.split("::")[0])
+                ).visit(tree)
+
+        if test_id not in cls._cache:   
+            #possibly a parametrized test. get the parametrized function's lineno instead
+            #in that case, test_id would be like path/file.py::parametrized_function[param_id]
+            test_id = Hierarchy(test_id.split('[')[0])
+
+        return cls._cache[test_id]
 
 
     @classmethod
@@ -103,13 +110,9 @@ class TestOrder(NodeVisitor):
         :return: str of the source code of the given test.
         """
         text = source.read_text()
-        testinfo = cls._cache[test_id]
+        testinfo = cls.get_testInfo(test_id, source)
 
         lines = text.splitlines()[testinfo.lineno: testinfo.end_lineno + 1]
-
-        if test_id not in cls._cache:
-            tree = parse(text, source.name)
-            cls(Hierarchy(test_id.split("::")[0])).visit(tree)
 
         if not lines[-1]:
             lines.pop()
