@@ -45,7 +45,7 @@ class ResultsReporter:
         def _sort_by_lineno(item):
             test_id = Hierarchy(item.nodeid)
             source = Path(item.fspath)
-            return TestOrder.lineno(test_id, source)
+            return TestOrder.get_testInfo(test_id, source).lineno
 
         items.sort(key=_sort_by_lineno)
 
