@@ -1,0 +1,47 @@
+{
+  "version": 3,
+  "status": "pass",
+  "tests": [
+    {
+      "name": "test plus1 parameter[test1]",
+      "status": "pass",
+      "test_code": "assert plus1(x) == y",
+      "task_id": 0,
+      "filename": "test/example-parametrized/example_parametrized_test.py",
+      "line_no": 9,
+      "duration": 9.589799446985126e-05,
+      "score": 2.5
+    },
+    {
+      "name": "test plus1 parameter[test2]",
+      "status": "pass",
+      "test_code": "assert plus1(x) == y",
+      "task_id": 0,
+      "filename": "test/example-parametrized/example_parametrized_test.py",
+      "line_no": 9,
+      "duration": 8.842398528940976e-05,
+      "score": 2.5
+    },
+    {
+      "name": "test plus1 parameter[test3]",
+      "status": "pass",
+      "test_code": "assert plus1(x) == y",
+      "task_id": 0,
+      "filename": "test/example-parametrized/example_parametrized_test.py",
+      "line_no": 9,
+      "duration": 7.641100091859698e-05,
+      "score": 2.5
+    },
+    {
+      "name": "test unparametrized",
+      "status": "pass",
+      "test_code": "assert x+1",
+      "task_id": 0,
+      "filename": "test/example-parametrized/example_parametrized_test.py",
+      "line_no": 13,
+      "duration": 7.80870032031089e-05,
+      "score": 2.5
+    }
+  ],
+  "max_score": 10
+}
